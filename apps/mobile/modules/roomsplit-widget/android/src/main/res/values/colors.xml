@@ -1,0 +1,9 @@
+<resources>
+  <!-- Same palette as the app: warm paper, ink, forest green. -->
+  <color name="roomsplit_widget_bg">#FBF8F2</color>
+  <color name="roomsplit_widget_line">#D9D1C1</color>
+  <color name="roomsplit_widget_ink">#17231E</color>
+  <color name="roomsplit_widget_muted">#59665E</color>
+  <color name="roomsplit_widget_primary">#1E5A46</color>
+  <color name="roomsplit_widget_on_primary">#F4EFE6</color>
+</resources>

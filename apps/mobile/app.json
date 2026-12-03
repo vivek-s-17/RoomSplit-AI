@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "RoomSplit AI",
+    "slug": "roomsplit-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "RoomSplit AI turns your speech into an expense draft.",
+        "NSMicrophoneUsageDescription": "RoomSplit AI listens when you tap the microphone to add an expense by voice."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1E5A46",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.roomsplit.ai",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "RoomSplit AI listens when you tap the microphone to add an expense by voice.",
+          "speechRecognitionPermission": "RoomSplit AI turns your speech into an expense draft.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "RoomSplit AI uses the camera to scan receipts.",
+          "photosPermission": "RoomSplit AI reads a receipt image you choose."
+        }
+      ],
+      "expo-sharing"
+    ],
+    "scheme": "roomsplit",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "05c21e8a-6e72-4eed-b1f1-a1a2cdf94c34"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<resources>
+  <string name="roomsplit_widget_label">RoomSplit quick add</string>
+  <string name="roomsplit_widget_description">Add an expense by voice or receipt photo.</string>
+  <string name="roomsplit_widget_title">ROOMSPLIT</string>
+  <string name="roomsplit_widget_empty">Add an expense in two taps</string>
+  <string name="roomsplit_widget_mic">Say it</string>
+  <string name="roomsplit_widget_camera">Scan</string>
+  <string name="roomsplit_widget_mic_description">Add an expense by voice</string>
+  <string name="roomsplit_widget_camera_description">Add an expense from a receipt photo</string>
+  <string name="roomsplit_widget_status_processing">Saving…</string>
+  <string name="roomsplit_widget_status_saved">Saved</string>
+  <string name="roomsplit_widget_status_failed">Could not save. Open the app.</string>
+</resources>

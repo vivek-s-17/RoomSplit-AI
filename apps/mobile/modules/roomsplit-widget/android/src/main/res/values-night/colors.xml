@@ -1,0 +1,8 @@
+<resources>
+  <color name="roomsplit_widget_bg">#17211C</color>
+  <color name="roomsplit_widget_line">#2B3832</color>
+  <color name="roomsplit_widget_ink">#ECE6D8</color>
+  <color name="roomsplit_widget_muted">#9CA9A1</color>
+  <color name="roomsplit_widget_primary">#5BB28F</color>
+  <color name="roomsplit_widget_on_primary">#0E1713</color>
+</resources>

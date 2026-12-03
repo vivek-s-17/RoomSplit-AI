@@ -1,0 +1,17 @@
+{
+  "name": "roomsplit",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:start": "supabase start -x studio,imgproxy,vector,logflare,edge-runtime,mailpit",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:lint": "supabase db lint --level warning",
+    "sync:core": "node scripts/sync-expense-core.mjs",
+    "db:perf": "docker exec -i supabase_db_roomsplit psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/perf/perf.sql"
+  }
+}
