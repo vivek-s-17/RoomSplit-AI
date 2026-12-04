@@ -29,8 +29,8 @@ export default function ScanReceipt() {
       }
       const res = camera ? await ImagePicker.launchCameraAsync(PICKER) : await ImagePicker.launchImageLibraryAsync(PICKER);
       if (!res.canceled) setUri(res.assets[0].uri);
-    } catch {
-      setError('Could not open the camera or gallery.');
+    } catch (e) {
+      setError('Could not open the camera or gallery (' + String((e as Error)?.message ?? e).slice(0, 160) + ').');
     }
   }
 

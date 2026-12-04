@@ -184,9 +184,9 @@ export default function QuickCapture() {
       let text = '';
       try {
         text = await recognize(uri);
-      } catch {
+      } catch (e) {
         setPhase('idle');
-        return setError('Could not read this receipt. Try a clearer photo, or fill in the full form.');
+        return setError('Could not read this receipt (' + String((e as Error)?.message ?? e).slice(0, 160) + '). Try a clearer photo, or fill in the full form.');
       }
       ocrText.current = text;
       const hash = await hashImage(uri);
