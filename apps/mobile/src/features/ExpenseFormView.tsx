@@ -35,7 +35,7 @@ export function ExpenseFormView({ title, members, initial, loading, error, submi
   const { control, handleSubmit } = useForm<ExpenseForm>({ resolver: zodResolver(expenseFormSchema), defaultValues: initial });
   return (
     <Screen>
-      <Text variant="title">{title} ✍️</Text>
+      <Text variant="title">{title}</Text>
       {notices && notices.length > 0 ? (
         <View style={{ gap: 4 }} accessibilityRole="summary">
           {notices.map((n) => (
@@ -52,7 +52,7 @@ export function ExpenseFormView({ title, members, initial, loading, error, submi
           <Controller control={control} name="category" render={({ field }) => (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm }}>
               {CATEGORIES.map((c) => (
-                <Chip key={c} emoji={styleFor(c).emoji} label={cap(c)} selected={field.value === c} onPress={() => !readOnly && field.onChange(c)} />
+                <Chip key={c} icon={styleFor(c).icon} label={cap(c)} selected={field.value === c} onPress={() => !readOnly && field.onChange(c)} />
               ))}
             </ScrollView>
           )} />

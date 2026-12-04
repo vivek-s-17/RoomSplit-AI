@@ -1,6 +1,7 @@
 // Small presentational parts: Card, SectionHeader, ListRow, EmptyState, Chip, Avatar, CategoryBadge, Meter, Rule.
 import { useState, type ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
@@ -9,30 +10,18 @@ import { Text } from './Text';
 import { Button } from './Button';
 import { Pressy } from './motion';
 
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+
 export function Rule() {
   const { colors } = useTheme();
   return <View style={{ height: 1, backgroundColor: colors.line }} />;
 }
 
-/** Rounded white card with a soft shadow. */
+/** Flat white panel with a thin outline: no shadow. */
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   return (
-    <View
-      style={[
-        {
-          backgroundColor: colors.surface,
-          borderRadius: radius.lg,
-          padding: space.lg,
-          shadowColor: '#3B2BA8',
-          shadowOpacity: scheme === 'dark' ? 0 : 0.08,
-          shadowRadius: 14,
-          shadowOffset: { width: 0, height: 6 },
-          elevation: scheme === 'dark' ? 0 : 3,
-        },
-        style,
-      ]}
-    >
+    <View style={[{ backgroundColor: colors.surface, borderRadius: radius.lg, padding: space.lg, borderWidth: 1.5, borderColor: colors.line }, style]}>
       {children}
     </View>
   );
@@ -67,7 +56,7 @@ export function ListRow({ title, subtitle, trailing, leading, onPress }: RowProp
     </View>
   );
   return onPress ? (
-    <Pressy accessibilityRole="button" onPress={onPress} scale={0.98}>
+    <Pressy accessibilityRole="button" onPress={onPress} scale={0.99}>
       {body}
     </Pressy>
   ) : (
@@ -75,23 +64,27 @@ export function ListRow({ title, subtitle, trailing, leading, onPress }: RowProp
   );
 }
 
-export function EmptyState({ title, body, actionLabel, onAction, emoji = '🫧' }: { title: string; body: string; actionLabel?: string; onAction?: () => void; emoji?: string }) {
+export function EmptyState({ title, body, actionLabel, onAction, icon = 'sprout-outline' }: { title: string; body: string; actionLabel?: string; onAction?: () => void; icon?: IconName }) {
+  const { colors } = useTheme();
   return (
-    <Card style={{ alignItems: 'center', gap: space.sm, paddingVertical: space.xxl }}>
-      <Text style={{ fontSize: 44, lineHeight: 52 }}>{emoji}</Text>
-      <Text variant="title" style={{ textAlign: 'center' }}>{title}</Text>
-      <Text tone="inkMuted" style={{ textAlign: 'center' }}>{body}</Text>
+    <View style={{ gap: space.sm, paddingVertical: space.xl }}>
+      <View style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center', marginBottom: space.sm }}>
+        <MaterialCommunityIcons name={icon} size={30} color={colors.onAccent} />
+      </View>
+      <Text variant="title">{title}</Text>
+      <Text tone="inkMuted">{body}</Text>
       {actionLabel && onAction ? (
         <View style={{ marginTop: space.md, alignSelf: 'stretch' }}>
           <Button label={actionLabel} onPress={onAction} />
         </View>
       ) : null}
-    </Card>
+    </View>
   );
 }
 
-export function Chip({ label, selected, onPress, emoji }: { label: string; selected?: boolean; onPress?: () => void; emoji?: string }) {
+export function Chip({ label, selected, onPress, icon }: { label: string; selected?: boolean; onPress?: () => void; icon?: IconName }) {
   const { colors } = useTheme();
+  const fg = selected ? colors.bg : colors.ink;
   return (
     <Pressy
       accessibilityRole="button"
@@ -101,20 +94,22 @@ export function Chip({ label, selected, onPress, emoji }: { label: string; selec
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        paddingHorizontal: space.lg,
+        paddingHorizontal: space.md,
         minHeight: 40,
         justifyContent: 'center',
-        borderRadius: radius.pill,
-        backgroundColor: selected ? colors.primary : colors.surfaceAlt,
+        borderRadius: radius.sm,
+        borderWidth: 1.5,
+        borderColor: selected ? colors.ink : colors.line,
+        backgroundColor: selected ? colors.ink : colors.surface,
       }}
     >
-      {emoji ? <Text style={{ fontSize: 16 }}>{emoji}</Text> : null}
-      <Text variant="bodyMedium" style={{ color: selected ? colors.onPrimary : colors.ink, fontSize: 14 }}>{label}</Text>
+      {icon ? <MaterialCommunityIcons name={icon} size={17} color={fg} /> : null}
+      <Text variant="bodyMedium" style={{ color: fg, fontSize: 14 }}>{label}</Text>
     </Pressy>
   );
 }
 
-const AVATAR_TINTS = ['#FFB4C6', '#B9A8FF', '#9BE7C9', '#FFD58A', '#9ED8FF', '#FFC2A1'];
+const AVATAR_TINTS = ['#F59A86', '#FFC531', '#8EC5F0', '#9FD8B8', '#B9A3F0', '#F29BC6'];
 const tintFor = (name: string) => AVATAR_TINTS[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % AVATAR_TINTS.length];
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
@@ -122,36 +117,36 @@ export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
   return (
     <View
       accessibilityLabel={name}
-      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: tintFor(name), alignItems: 'center', justifyContent: 'center' }}
+      style={{ width: size, height: size, borderRadius: size * 0.32, backgroundColor: tintFor(name), alignItems: 'center', justifyContent: 'center' }}
     >
-      <Text variant="heading" style={{ fontSize: size * 0.38, color: '#1B1535' }}>{initials}</Text>
+      <Text variant="heading" style={{ fontSize: size * 0.38, color: '#0F1B20' }}>{initials}</Text>
     </View>
   );
 }
 
-/** Round colourful emoji badge for an expense category. */
+/** Flat colour tile with the category icon. */
 export function CategoryBadge({ category, size = 44 }: { category: string; size?: number }) {
   const s = styleFor(category);
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no"
-      style={{ width: size, height: size, borderRadius: size * 0.36, backgroundColor: s.tint, alignItems: 'center', justifyContent: 'center' }}
+      style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: s.tint, alignItems: 'center', justifyContent: 'center' }}
     >
-      <Text style={{ fontSize: size * 0.5, lineHeight: size * 0.62 }}>{s.emoji}</Text>
+      <MaterialCommunityIcons name={s.icon} size={size * 0.54} color="#0F1B20" />
     </View>
   );
 }
 
-/** Horizontal share bar that springs to its width. ratio is 0 to 1. */
+/** Horizontal share bar that grows to its width. ratio is 0 to 1. */
 export function Meter({ ratio, tone = 'primary' }: { ratio: number; tone?: 'primary' | 'warning' | 'negative' | 'accent' }) {
   const { colors } = useTheme();
   const [w, setW] = useState(0);
   const r = Math.max(0, Math.min(1, ratio));
-  const anim = useAnimatedStyle(() => ({ width: withSpring(w * r, { damping: 18, stiffness: 120 }) }), [w, r]);
+  const anim = useAnimatedStyle(() => ({ width: withSpring(w * r, { damping: 20, stiffness: 120 }) }), [w, r]);
   return (
-    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: 10, borderRadius: 5, backgroundColor: colors.surfaceAlt, overflow: 'hidden' }}>
-      <Animated.View style={[{ height: 10, borderRadius: 5, backgroundColor: colors[tone] }, anim]} />
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: 8, borderRadius: 4, backgroundColor: colors.surfaceAlt, overflow: 'hidden' }}>
+      <Animated.View style={[{ height: 8, borderRadius: 4, backgroundColor: colors[tone] }, anim]} />
     </View>
   );
 }

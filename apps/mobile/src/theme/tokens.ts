@@ -1,4 +1,4 @@
-// Design tokens. Bright and playful: violet primary, coral accent, mint for money in, soft lavender surfaces.
+// Design tokens. Flat colour from a shared flat in India: teal walls, turmeric accent, brick red for owing, paper background.
 
 export type ColorScheme = 'light' | 'dark';
 
@@ -20,44 +20,44 @@ export interface Palette {
 
 export const palettes: Record<ColorScheme, Palette> = {
   light: {
-    bg: '#F6F3FF',
+    bg: '#F1F3EF',
     surface: '#FFFFFF',
-    surfaceAlt: '#ECE7FF',
-    ink: '#1B1535',
-    inkMuted: '#6B6485',
-    line: '#E3DDF7',
-    primary: '#6C4DFF',
+    surfaceAlt: '#E2E8E2',
+    ink: '#0F1B20',
+    inkMuted: '#56666C',
+    line: '#CBD4CE',
+    primary: '#0B4F5C',
     onPrimary: '#FFFFFF',
-    accent: '#FF6B8A',
-    onAccent: '#FFFFFF',
-    positive: '#10A878',
-    negative: '#E5484D',
-    warning: '#B7791F',
+    accent: '#FFC531',
+    onAccent: '#0F1B20',
+    positive: '#12805C',
+    negative: '#C8372D',
+    warning: '#8F6200',
   },
   dark: {
-    bg: '#120F22',
-    surface: '#1D1833',
-    surfaceAlt: '#2A2347',
-    ink: '#F3F0FF',
-    inkMuted: '#A59FC4',
-    line: '#322B52',
-    primary: '#8E78FF',
-    onPrimary: '#12091F',
-    accent: '#FF7D98',
-    onAccent: '#1B0A12',
-    positive: '#3DDBA5',
-    negative: '#FF7A7F',
-    warning: '#F5C451',
+    bg: '#0C1519',
+    surface: '#142228',
+    surfaceAlt: '#1D2F36',
+    ink: '#EEF3F0',
+    inkMuted: '#93A6AC',
+    line: '#2A3D44',
+    primary: '#5FC3D1',
+    onPrimary: '#06191D',
+    accent: '#FFC531',
+    onAccent: '#0F1B20',
+    positive: '#4CCB9C',
+    negative: '#FF7B6E',
+    warning: '#FFC531',
   },
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
-export const radius = { sm: 10, md: 16, lg: 24, pill: 999 } as const;
+export const radius = { sm: 8, md: 14, lg: 20, pill: 999 } as const;
 export const GUTTER = 20;
 
 export const fonts = {
-  display: 'DMSans_700Bold',
-  displayRegular: 'DMSans_500Medium',
+  display: 'BricolageGrotesque_700Bold',
+  displayRegular: 'BricolageGrotesque_800ExtraBold',
   body: 'DMSans_400Regular',
   medium: 'DMSans_500Medium',
   bold: 'DMSans_700Bold',
@@ -65,7 +65,7 @@ export const fonts = {
 
 export const type = {
   display: { fontFamily: fonts.display, fontSize: 44, lineHeight: 48, letterSpacing: -1 },
-  title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
+  title: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, letterSpacing: -0.5 },
   heading: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 22 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
   bodyMedium: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22 },

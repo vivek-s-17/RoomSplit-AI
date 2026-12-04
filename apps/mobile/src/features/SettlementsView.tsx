@@ -13,18 +13,18 @@ import { monthName } from '../lib/months';
 import { buildUpiLink } from '../lib/upi';
 
 const STATUS: Record<SettlementSummary['status'], string> = {
-  draft: '📝 Draft, not final yet',
-  pending: '⏳ Waiting for payments',
-  partially_paid: '🌗 Partly paid',
-  paid: '✅ All paid',
-  disputed: '⚠️ Disputed',
+  draft: 'Draft, not final yet',
+  pending: 'Waiting for payments',
+  partially_paid: 'Partly paid',
+  paid: 'All paid',
+  disputed: 'Disputed',
 };
 
 const TRANSFER: Record<SettlementTransfer['status'], string> = {
-  pending: '⏳ Not paid',
-  payer_marked: '👀 Marked paid, waiting for confirmation',
-  confirmed: '✅ Confirmed',
-  rejected: '❌ Rejected',
+  pending: 'Not paid',
+  payer_marked: 'Marked paid, waiting for confirmation',
+  confirmed: 'Confirmed',
+  rejected: 'Rejected',
 };
 
 const METHODS = [
@@ -68,12 +68,12 @@ export function SettlementsView(p: Props) {
       </View>
 
       {p.loading ? <Text tone="inkMuted">Loading…</Text> : null}
-      {p.error ? <EmptyState emoji="📡" title="Could not load" body={p.error} /> : null}
+      {p.error ? <EmptyState icon="wifi-off" title="Could not load" body={p.error} /> : null}
       {p.actionError ? <Text tone="negative">{p.actionError}</Text> : null}
 
       {!p.loading && !p.error && !d ? (
         <View style={{ gap: space.md }}>
-          <EmptyState emoji="🤝" title="No settlement for this month" body="A settlement shows who pays whom so everyone ends up even. An admin prepares it, checks it, and makes it final." />
+          <EmptyState icon="handshake-outline" title="No settlement for this month" body="A settlement shows who pays whom so everyone ends up even. An admin prepares it, checks it, and makes it final." />
           {p.isAdmin ? <Button label="Prepare settlement" loading={p.busy} onPress={p.onGenerate} /> : <Text variant="caption" tone="inkMuted">Ask a room admin to prepare it.</Text>}
         </View>
       ) : null}
