@@ -9,6 +9,8 @@ interface Props {
   tone?: keyof Pick<Palette, 'ink' | 'inkMuted' | 'positive' | 'negative'>;
   /** Show "+" for positive values (used for balances). */
   signed?: boolean;
+  /** Overrides the tone colour (used on coloured cards). */
+  color?: string;
 }
 
 const sizes = {
@@ -17,11 +19,11 @@ const sizes = {
   row: { rupee: 17, paise: 12, sym: 12 },
 };
 
-export function Amount({ paise, size = 'large', tone = 'ink', signed }: Props) {
+export function Amount({ paise, size = 'large', tone = 'ink', signed, color: override }: Props) {
   const { colors } = useTheme();
   const s = sizes[size];
   const p = splitPaise(paise);
-  const color = colors[tone];
+  const color = override ?? colors[tone];
   const sign = p.negative ? '−' : signed && paise > 0 ? '+' : '';
   const num = { color, fontVariant: ['tabular-nums' as const] };
   return (

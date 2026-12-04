@@ -4,7 +4,7 @@ import { type, type TypeVariant, type Palette } from '../theme/tokens';
 
 interface Props extends TextProps {
   variant?: TypeVariant;
-  tone?: keyof Pick<Palette, 'ink' | 'inkMuted' | 'primary' | 'positive' | 'negative' | 'warning' | 'onPrimary'>;
+  tone?: keyof Pick<Palette, 'ink' | 'inkMuted' | 'primary' | 'positive' | 'negative' | 'warning' | 'onPrimary' | 'accent' | 'onAccent'>;
 }
 
 export function Text({ variant = 'body', tone = 'ink', style, ...rest }: Props) {

@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, ActivityIndicator, type PressableProps } from 'react-native';
+import { StyleSheet, ActivityIndicator, type PressableProps } from 'react-native';
+import { Pressy } from './motion';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius } from '../theme/tokens';
 import { Text } from './Text';
@@ -14,31 +15,27 @@ interface Props extends Omit<PressableProps, 'children' | 'onPress'> {
 export function Button({ label, variant = 'primary', loading, disabled, style, onPress, ...rest }: Props) {
   const { colors } = useTheme();
   const bg = variant === 'primary' ? colors.primary : 'transparent';
-  const border = variant === 'secondary' ? colors.ink : 'transparent';
-  const tone = variant === 'primary' ? 'onPrimary' : variant === 'quiet' ? 'primary' : 'ink';
+  const border = variant === 'secondary' ? colors.primary : 'transparent';
+  const tone = variant === 'primary' ? 'onPrimary' : 'primary';
   const off = disabled || loading;
   return (
-    <Pressable
+    <Pressy
       accessibilityRole="button"
       accessibilityState={{ disabled: !!off, busy: !!loading }}
       disabled={off}
       onPress={onPress ? () => void onPress() : undefined}
-      style={(s) => [
-        styles.base,
-        { backgroundColor: bg, borderColor: border, opacity: off ? 0.5 : s.pressed ? 0.85 : 1 },
-        typeof style === 'function' ? style(s) : style,
-      ]}
+      style={[styles.base, { backgroundColor: bg, borderColor: border, opacity: off ? 0.5 : 1 }, typeof style === 'function' ? undefined : style]}
       {...rest}
     >
-      {loading ? <ActivityIndicator color={colors[tone]} /> : <Text variant="bodyMedium" tone={tone}>{label}</Text>}
-    </Pressable>
+      {loading ? <ActivityIndicator color={colors[tone]} /> : <Text variant="heading" tone={tone}>{label}</Text>}
+    </Pressy>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 52,
-    borderRadius: radius.md,
+    minHeight: 54,
+    borderRadius: radius.pill,
     borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',

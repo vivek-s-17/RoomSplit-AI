@@ -51,6 +51,9 @@ export default function Home() {
       onOpenMembers={() => router.push('/members')}
       onOpenAnalytics={() => router.push('/analytics')}
       onOpenAlerts={() => router.push('/notifications')}
+      onAdd={() => router.push('/add-expense')}
+      onVoice={() => router.push('/quick-capture?mode=voice')}
+      onScan={() => router.push('/quick-capture?mode=receipt')}
       unread={unread.data}
     />
   );

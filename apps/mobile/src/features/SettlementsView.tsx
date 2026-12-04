@@ -4,7 +4,7 @@ import { Screen } from '../components/Screen';
 import { Text } from '../components/Text';
 import { Amount } from '../components/Amount';
 import { Button } from '../components/Button';
-import { Chip, EmptyState, ListRow, Rule, SectionHeader } from '../components/parts';
+import { Avatar, Card, Chip, EmptyState, ListRow, SectionHeader } from '../components/parts';
 import { useTheme } from '../theme/ThemeProvider';
 import { fonts, radius, space } from '../theme/tokens';
 import { formatPaise, parseRupeesToPaise } from '@roomsplit/expense-core';
@@ -13,18 +13,18 @@ import { monthName } from '../lib/months';
 import { buildUpiLink } from '../lib/upi';
 
 const STATUS: Record<SettlementSummary['status'], string> = {
-  draft: 'Draft, not final yet',
-  pending: 'Waiting for payments',
-  partially_paid: 'Partly paid',
-  paid: 'All paid',
-  disputed: 'Disputed',
+  draft: '📝 Draft, not final yet',
+  pending: '⏳ Waiting for payments',
+  partially_paid: '🌗 Partly paid',
+  paid: '✅ All paid',
+  disputed: '⚠️ Disputed',
 };
 
 const TRANSFER: Record<SettlementTransfer['status'], string> = {
-  pending: 'Not paid',
-  payer_marked: 'Marked paid, waiting for confirmation',
-  confirmed: 'Confirmed',
-  rejected: 'Rejected',
+  pending: '⏳ Not paid',
+  payer_marked: '👀 Marked paid, waiting for confirmation',
+  confirmed: '✅ Confirmed',
+  rejected: '❌ Rejected',
 };
 
 const METHODS = [
@@ -68,12 +68,12 @@ export function SettlementsView(p: Props) {
       </View>
 
       {p.loading ? <Text tone="inkMuted">Loading…</Text> : null}
-      {p.error ? <EmptyState title="Could not load" body={p.error} /> : null}
+      {p.error ? <EmptyState emoji="📡" title="Could not load" body={p.error} /> : null}
       {p.actionError ? <Text tone="negative">{p.actionError}</Text> : null}
 
       {!p.loading && !p.error && !d ? (
         <View style={{ gap: space.md }}>
-          <EmptyState title="No settlement for this month" body="A settlement shows who pays whom so everyone ends up even. An admin prepares it, checks it, and makes it final." />
+          <EmptyState emoji="🤝" title="No settlement for this month" body="A settlement shows who pays whom so everyone ends up even. An admin prepares it, checks it, and makes it final." />
           {p.isAdmin ? <Button label="Prepare settlement" loading={p.busy} onPress={p.onGenerate} /> : <Text variant="caption" tone="inkMuted">Ask a room admin to prepare it.</Text>}
         </View>
       ) : null}
@@ -81,7 +81,7 @@ export function SettlementsView(p: Props) {
       {d ? (
         <>
           <View style={{ gap: space.xs }}>
-            <Text variant="overline" tone="inkMuted">{STATUS[d.status]}</Text>
+            <Text variant="bodyMedium" tone="inkMuted">{STATUS[d.status]}</Text>
             <Amount paise={d.totalPaise} size="hero" />
             <Text variant="caption" tone="inkMuted">Spent by the room in {monthName(d.month)}</Text>
           </View>
@@ -103,29 +103,29 @@ export function SettlementsView(p: Props) {
             ))}
           </View>
 
-          <View>
+          <Card>
             <SectionHeader title="Balances" />
             {d.balances.map((b) => (
               <ListRow
                 key={b.userId}
+                leading={<Avatar name={b.name} />}
                 title={b.name}
                 subtitle={`Paid ${formatPaise(b.paidPaise)}, share ${formatPaise(b.owedPaise)}`}
                 trailing={<Amount paise={b.netPaise} size="row" signed tone={b.netPaise > 0 ? 'positive' : b.netPaise < 0 ? 'negative' : 'ink'} />}
               />
             ))}
-          </View>
+          </Card>
         </>
       ) : null}
 
       {p.history.length > 0 ? (
         <>
-          <Rule />
-          <View>
+          <Card>
             <SectionHeader title="History" />
             {p.history.map((h) => (
               <ListRow key={h.id} title={monthName(h.month, true)} subtitle={STATUS[h.status]} trailing={<Amount paise={h.totalPaise} size="row" />} onPress={() => p.onPickMonth(h.month)} />
             ))}
-          </View>
+          </Card>
         </>
       ) : null}
     </Screen>
@@ -153,8 +153,9 @@ function TransferCard(p: {
   const link = buildUpiLink({ vpa: t.toUpi, name: t.to, paise: amountPaise && amountPaise > 0 ? amountPaise : 0, note: `RoomSplit ${monthName(p.month)}` });
 
   return (
-    <View style={{ paddingVertical: space.md, gap: space.sm }}>
+    <Card style={{ gap: space.sm, marginTop: space.sm }}>
       <ListRow
+        leading={<Avatar name={t.from} />}
         title={`${t.fromId === p.me ? 'You' : t.from} → ${t.toId === p.me ? 'You' : t.to}`}
         subtitle={TRANSFER[t.status]}
         trailing={<Amount paise={t.paise} size="row" tone={mine ? 'negative' : receiver ? 'positive' : 'ink'} />}
@@ -192,7 +193,7 @@ function TransferCard(p: {
           <Button variant="quiet" label="Cancel" onPress={() => setPaying(false)} />
         </View>
       ) : null}
-    </View>
+    </Card>
   );
 }
 

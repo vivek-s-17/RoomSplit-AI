@@ -27,8 +27,8 @@ export function Field<T extends FieldValues>({ control, name, label, ...rest }: 
             onChangeText={field.onChange}
             onBlur={field.onBlur}
             style={{
-              minHeight: 52,
-              borderWidth: 1.5,
+              minHeight: 56,
+              borderWidth: 2,
               borderColor: fieldState.error ? colors.negative : colors.line,
               borderRadius: radius.md,
               paddingHorizontal: space.lg,
