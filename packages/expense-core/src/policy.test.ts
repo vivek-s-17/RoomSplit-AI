@@ -66,8 +66,11 @@ describe('decideVoice: the design table', () => {
     expect(voice('I paid 90000 rupees for rent')).toMatchObject({ action: 'ask', field: 'confirm_large' });
     expect(voice('I paid 90000 rupees for rent', { ...ctx, confirmLarge: true })).toMatchObject({ action: 'save' });
   });
-  it('asks to check a bare number with no cue', () => {
-    expect(voice('Bob groceries 200 d-mart')).toMatchObject({ action: 'ask', field: 'amount' });
+  it('treats a bare number as rupees and defaults to groceries paid by the speaker', () => {
+    expect(voice('350rs')).toMatchObject({ action: 'save', expense: { amountPaise: 35000, category: 'groceries', paidBy: 'a' } });
+  });
+  it('still asks who paid when a roommate is named without a verb', () => {
+    expect(voice('Bob groceries 200 d-mart')).toMatchObject({ action: 'ask', field: 'payer' });
   });
   it('splits only between named people', () => {
     expect(voice('Bob paid 300 rupees for dinner split between Alice and Sarah')).toMatchObject({

@@ -85,8 +85,6 @@ function tidyName(name: string, members: Member[], category: Category): string {
   return category === 'others' ? 'Expense' : category[0].toUpperCase() + category.slice(1);
 }
 
-const bareNumberIsClear = (t: string) => /\b(?:for|of|worth|paid|spent|on)\s+(?:₹|rs\.?\s*)?\d/i.test(t);
-
 /** Decides save or ask for a spoken expense. Pure: no AI, no I/O. */
 export function decideVoice(
   transcript: string,
@@ -105,13 +103,15 @@ export function decideVoice(
     return ask('amount', who ? `How much did ${who} pay?` : 'How much was it?');
   }
   const amount = parsed.amountPaise;
-  if (parsed.warnings.some((w) => /no currency word/i.test(w)) && !bareNumberIsClear(transcript)) {
-    return ask('amount', `Was that ${rupees(amount)}?`);
-  }
   if (payer.kind === 'ambiguous') return ask('payer', 'Which one paid?', payer.ids);
-  if (payer.kind === 'none') return ask('payer', payerText ? `Who is "${payerText}"? Pick who paid.` : 'Who paid?');
+  // No payer words and no roommate named: the speaker paid. A named person we cannot place still asks.
+  const heardWords = new Set(transcript.toLowerCase().split(/[^\p{L}\p{N}]+/u));
+  const namesSomeone = ctx.members.some((m) => heardWords.has(m.name.split(/\s+/)[0].toLowerCase()));
+  if (payer.kind === 'none' && (payerText || namesSomeone)) return ask('payer', payerText ? `Who is "${payerText}"? Pick who paid.` : 'Who paid?');
   // "We spent 300": the speaker paid, split across everyone (design Q3).
   const paidBy = payer.kind === 'one' ? payer.id : ctx.selfId;
+  // No category said: groceries.
+  const category: Category = parsed.category === 'others' ? 'groceries' : parsed.category;
 
   const forcedParts = overrides.participantIds?.filter((id) => known(id));
   const parts = forcedParts?.length ? { ids: [...new Set(forcedParts)] } : resolveParticipants(extractParticipantPhrases(transcript), ctx);
@@ -123,9 +123,9 @@ export function decideVoice(
   return {
     action: 'save',
     expense: {
-      name: tidyName(parsed.name, ctx.members, parsed.category),
+      name: tidyName(parsed.name, ctx.members, category),
       amountPaise: amount,
-      category: parsed.category,
+      category,
       merchant: parsed.merchant,
       date: parsed.date,
       paidBy,
