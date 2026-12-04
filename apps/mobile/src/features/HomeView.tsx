@@ -93,12 +93,12 @@ function SpendBar({ categories }: { categories: { category: string; paise: numbe
 
 function BalanceCard({ net, shown, paid, share, onSettle }: { net: number; shown: number; paid: number; share: number; onSettle?: () => void }) {
   const { colors, scheme } = useTheme();
-  const bg = scheme === 'light' ? '#0F1B20' : colors.surfaceAlt;
+  const bg = scheme === 'light' ? '#14102B' : colors.surfaceAlt;
   const fg = scheme === 'light' ? '#FFFFFF' : colors.ink;
-  const muted = scheme === 'light' ? '#9FB0B5' : colors.inkMuted;
+  const muted = scheme === 'light' ? '#B3AEDD' : colors.inkMuted;
   const even = net === 0;
   const owed = net < 0;
-  const tone = even ? fg : owed ? '#FF8A7D' : '#5DD9A8';
+  const tone = even ? fg : owed ? '#FF8C8F' : '#C6F432';
   return (
     <View style={{ backgroundColor: bg, borderRadius: 24, padding: space.xl, gap: space.lg }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>

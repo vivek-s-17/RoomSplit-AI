@@ -109,7 +109,7 @@ export function Chip({ label, selected, onPress, icon }: { label: string; select
   );
 }
 
-const AVATAR_TINTS = ['#F59A86', '#FFC531', '#8EC5F0', '#9FD8B8', '#B9A3F0', '#F29BC6'];
+const AVATAR_TINTS = ['#FF9F8A', '#C6F432', '#8EC5F0', '#7EE0B5', '#B7A4FF', '#FF9CCB'];
 const tintFor = (name: string) => AVATAR_TINTS[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % AVATAR_TINTS.length];
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
@@ -119,7 +119,7 @@ export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
       accessibilityLabel={name}
       style={{ width: size, height: size, borderRadius: size * 0.32, backgroundColor: tintFor(name), alignItems: 'center', justifyContent: 'center' }}
     >
-      <Text variant="heading" style={{ fontSize: size * 0.38, color: '#0F1B20' }}>{initials}</Text>
+      <Text variant="heading" style={{ fontSize: size * 0.38, color: '#14102B' }}>{initials}</Text>
     </View>
   );
 }
@@ -133,7 +133,7 @@ export function CategoryBadge({ category, size = 44 }: { category: string; size?
       importantForAccessibility="no"
       style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: s.tint, alignItems: 'center', justifyContent: 'center' }}
     >
-      <MaterialCommunityIcons name={s.icon} size={size * 0.54} color="#0F1B20" />
+      <MaterialCommunityIcons name={s.icon} size={size * 0.54} color="#14102B" />
     </View>
   );
 }
