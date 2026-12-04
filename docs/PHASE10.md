@@ -35,3 +35,7 @@ Secrets stay out of the app: the Groq key is a Supabase Edge Function secret. Ne
 - `@react-native-ml-kit/text-recognition` is untested on the New Architecture per React Native Directory. If the receipt scan crashes on device, that is the first place to look.
 - The home-widget native module (Kotlin) has never been compiled. A Gradle error in the build log most likely comes from it.
 - Skia charts and speech recognition have only been exercised in the web preview.
+
+## Build log
+- First builds failed: the EAS upload had no monorepo root (fixed by a git repo at the root), then Skia's C++ compile was killed for memory on the free build machine, even with arm64 only.
+- Decision: removed `@shopify/react-native-skia` and `victory-native`. Charts now use the plain bar charts on every platform (`features/Charts.tsx`). Same props, simpler visuals.
