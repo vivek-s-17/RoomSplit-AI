@@ -25,4 +25,17 @@ export interface HomeData {
   transactionCount: number;
   categories: CategoryTotal[];
   recent: ExpenseItem[];
+  members?: { id: string; name: string }[];
+  /** Settlement transfers the signed-in user is part of and that are not confirmed yet. */
+  pending?: PendingTransfer[];
+}
+
+export interface PendingTransfer {
+  id: string;
+  monthLabel: string;
+  /** pay: I owe them. receive: they owe me. */
+  direction: 'pay' | 'receive';
+  counterparty: string;
+  paise: number;
+  status: string;
 }

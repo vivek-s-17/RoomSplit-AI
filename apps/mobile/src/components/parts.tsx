@@ -150,3 +150,23 @@ export function Meter({ ratio, tone = 'primary' }: { ratio: number; tone?: 'prim
     </View>
   );
 }
+
+/** Avatar tile for picking people (who paid, who shares). A check badge marks the selected ones. */
+export function PersonTile({ name, selected, onPress }: { name: string; selected?: boolean; onPress?: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Pressy accessibilityRole="button" accessibilityState={{ selected: !!selected }} accessibilityLabel={name} onPress={onPress} style={{ alignItems: 'center', gap: 6, width: 68 }}>
+      <View style={{ opacity: selected ? 1 : 0.45 }}>
+        <View style={{ borderRadius: 22, borderWidth: 2.5, borderColor: selected ? colors.ink : 'transparent', padding: 2 }}>
+          <Avatar name={name} size={54} />
+        </View>
+        {selected ? (
+          <View style={{ position: 'absolute', right: -2, bottom: -2, width: 22, height: 22, borderRadius: 11, backgroundColor: colors.positive, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.bg }}>
+            <MaterialCommunityIcons name="check" size={14} color="#FFFFFF" />
+          </View>
+        ) : null}
+      </View>
+      <Text variant="caption" numberOfLines={1} style={{ fontFamily: selected ? 'DMSans_700Bold' : 'DMSans_400Regular' }}>{name.split(' ')[0]}</Text>
+    </Pressy>
+  );
+}

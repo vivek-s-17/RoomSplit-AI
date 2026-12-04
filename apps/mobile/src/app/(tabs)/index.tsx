@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { router } from 'expo-router';
 import { HomeView } from '../../features/HomeView';
 import { useUserId } from '../../auth/AuthProvider';
-import { useCurrentRoom, useExpenses, useMembers, useUnreadCount } from '../../data/api';
+import { useCurrentRoom, useExpenses, useMembers, useSettlement, useUnreadCount } from '../../data/api';
+import { monthName, monthStart, shiftMonth } from '../../lib/months';
 import { dayLabel, monthRange } from '../../lib/dates';
 import { summarizeMonth } from '../../lib/summary';
 import type { HomeData } from '../../features/types';
@@ -14,6 +15,8 @@ export default function Home() {
   const members = useMembers(room?.id);
   const unread = useUnreadCount();
   const expenses = useExpenses(room?.id, range);
+  const lastMonth = useMemo(() => shiftMonth(monthStart(new Date()), -1), []);
+  const prev = useSettlement(room?.id, lastMonth);
 
   const data = useMemo<HomeData | null>(() => {
     if (!room || !expenses.data) return null;
@@ -28,6 +31,17 @@ export default function Home() {
       netPaise: s.net,
       transactionCount: expenses.data.length,
       categories: s.categories,
+      members: (members.data ?? []).map((m) => ({ id: m.userId, name: m.name })),
+      pending: (prev.data?.transfers ?? [])
+        .filter((t) => (t.fromId === me || t.toId === me) && t.status !== 'confirmed' && prev.data!.status !== 'draft')
+        .map((t) => ({
+          id: t.id,
+          monthLabel: monthName(lastMonth),
+          direction: t.fromId === me ? ('pay' as const) : ('receive' as const),
+          counterparty: t.fromId === me ? t.to : t.from,
+          paise: t.paise,
+          status: t.status === 'payer_marked' ? 'Waiting for confirmation' : t.status === 'rejected' ? 'Rejected' : 'Not paid',
+        })),
       recent: expenses.data.slice(0, 5).map((e) => ({
         id: e.id,
         name: e.name,
@@ -38,7 +52,7 @@ export default function Home() {
         paidBy: names.get(e.paid_by) ?? 'Someone',
       })),
     };
-  }, [room, expenses.data, members.data, me, range]);
+  }, [room, expenses.data, members.data, prev.data, lastMonth, me, range]);
 
   return (
     <HomeView
@@ -52,6 +66,7 @@ export default function Home() {
       onOpenAnalytics={() => router.push('/analytics')}
       onOpenAlerts={() => router.push('/notifications')}
       onAdd={() => router.push('/add-expense')}
+      onSettle={() => router.push('/settlements')}
       onVoice={() => router.push('/quick-capture?mode=voice')}
       onScan={() => router.push('/quick-capture?mode=receipt')}
       unread={unread.data}

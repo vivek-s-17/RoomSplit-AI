@@ -5,7 +5,7 @@ import { Screen } from '../components/Screen';
 import { Text } from '../components/Text';
 import { Button } from '../components/Button';
 import { Field } from '../components/Field';
-import { Chip } from '../components/parts';
+import { Chip, PersonTile } from '../components/parts';
 import { space } from '../theme/tokens';
 import { styleFor } from '../lib/categoryStyle';
 import { CATEGORIES, expenseFormSchema, type ExpenseForm } from '../lib/schemas';
@@ -65,9 +65,9 @@ export function ExpenseFormView({ title, members, initial, loading, error, submi
           <Text variant="caption" tone="inkMuted">Paid by</Text>
           <Controller control={control} name="paidBy" render={({ field, fieldState }) => (
             <>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.md }}>
                 {members.map((m) => (
-                  <Chip key={m.userId} label={m.name} selected={field.value === m.userId} onPress={() => !readOnly && field.onChange(m.userId)} />
+                  <PersonTile key={m.userId} name={m.name} selected={field.value === m.userId} onPress={() => !readOnly && field.onChange(m.userId)} />
                 ))}
               </View>
               {fieldState.error ? <Text variant="caption" tone="negative">{fieldState.error.message}</Text> : null}
@@ -76,16 +76,16 @@ export function ExpenseFormView({ title, members, initial, loading, error, submi
         </View>
 
         <View style={{ gap: 6 }}>
-          <Text variant="caption" tone="inkMuted">Split equally between</Text>
+          <Text variant="caption" tone="inkMuted">Split equally between (tap to include or leave out)</Text>
           <Controller control={control} name="participants" render={({ field, fieldState }) => (
             <>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
                 {members.map((m) => {
                   const on = field.value.includes(m.userId);
                   return (
-                    <Chip
+                    <PersonTile
                       key={m.userId}
-                      label={m.name}
+                      name={m.name}
                       selected={on}
                       onPress={() => !readOnly && field.onChange(on ? field.value.filter((x) => x !== m.userId) : [...field.value, m.userId])}
                     />

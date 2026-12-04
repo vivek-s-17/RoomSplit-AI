@@ -23,4 +23,9 @@ export const sampleHome: HomeData = {
     { category: 'Cleaning', paise: 32550 },
   ],
   recent: sampleExpenses,
+  members: [{ id: '1', name: 'Vivek' }, { id: '2', name: 'Rahul' }, { id: '3', name: 'Arun' }, { id: '4', name: 'Meera' }],
+  pending: [
+    { id: 'p1', monthLabel: 'October', direction: 'pay', counterparty: 'Rahul', paise: 84250, status: 'Not paid' },
+    { id: 'p2', monthLabel: 'October', direction: 'receive', counterparty: 'Arun', paise: 31200, status: 'Waiting for Arun' },
+  ],
 };
