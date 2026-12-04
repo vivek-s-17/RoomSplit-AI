@@ -58,8 +58,9 @@ export default function ScanReceipt() {
         ocrText: text,
       });
       router.push('/expense-form');
-    } catch {
-      setError('Could not read this receipt. You can continue and fill it in by hand; the photo is kept.');
+    } catch (e) {
+      // The reason is shown so a failure on a real phone can be reported exactly.
+      setError('Could not read this receipt (' + String((e as Error)?.message ?? e).slice(0, 160) + '). You can continue and fill it in by hand; the photo is kept.');
     } finally {
       setBusy(false);
     }
