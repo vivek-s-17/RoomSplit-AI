@@ -1,6 +1,9 @@
 {
-  "platforms": ["android"],
+  "platforms": ["android", "apple"],
   "android": {
     "modules": ["expo.modules.roomsplitwidget.RoomSplitWidgetModule"]
+  },
+  "apple": {
+    "modules": ["RoomSplitWidgetModule"]
   }
 }
