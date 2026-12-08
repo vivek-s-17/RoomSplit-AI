@@ -34,7 +34,7 @@ function defaultLang(): string {
 }
 
 export default function QuickCapture() {
-  const { mode: modeParam, autostart } = useLocalSearchParams<{ mode?: string; autostart?: string }>();
+  const { mode: modeParam, autostart, text: textParam } = useLocalSearchParams<{ mode?: string; autostart?: string; text?: string }>();
   const mode = modeParam === 'receipt' ? 'receipt' : 'voice';
   const me = useUserId();
   const qc = useQueryClient();
@@ -135,6 +135,14 @@ export default function QuickCapture() {
   const autostarted = useRef(false);
   useEffect(() => {
     if (autostarted.current || !room) return;
+    // The widget mic heard this but the server needs a detail: continue here without listening again.
+    if (textParam?.trim() && mode === 'voice') {
+      autostarted.current = true;
+      setTranscript(textParam);
+      newCapture('widget_voice', { transcript: textParam.trim() });
+      void send();
+      return;
+    }
     if (autostart === '1' && mode === 'voice') {
       autostarted.current = true;
       void startMic();
@@ -143,7 +151,7 @@ export default function QuickCapture() {
       void pick(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [room, autostart, mode]);
+  }, [room, autostart, mode, textParam]);
 
   async function startMic() {
     setError(undefined);

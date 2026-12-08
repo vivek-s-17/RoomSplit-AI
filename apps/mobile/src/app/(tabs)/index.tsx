@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { router } from 'expo-router';
 import { HomeView } from '../../features/HomeView';
 import { useUserId } from '../../auth/AuthProvider';
@@ -7,6 +7,7 @@ import { monthName, monthStart, shiftMonth } from '../../lib/months';
 import { dayLabel, monthRange } from '../../lib/dates';
 import { summarizeMonth } from '../../lib/summary';
 import type { HomeData } from '../../features/types';
+import { widget } from '../../lib/widget';
 
 export default function Home() {
   const me = useUserId();
@@ -17,6 +18,8 @@ export default function Home() {
   const expenses = useExpenses(room?.id, range);
   const lastMonth = useMemo(() => shiftMonth(monthStart(new Date()), -1), []);
   const prev = useSettlement(room?.id, lastMonth);
+
+  useEffect(() => widget.setRoom(room?.id), [room?.id]);
 
   const data = useMemo<HomeData | null>(() => {
     if (!room || !expenses.data) return null;

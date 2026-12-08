@@ -29,6 +29,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, [queryClient]);
 
+  // The widget mic saves with this token while the app is closed. It expires in an hour; after that the widget opens the app.
+  useEffect(() => {
+    if (state.session) widget.setSession(state.session.access_token, state.session.expires_at ?? 0);
+  }, [state.session]);
+
   return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>;
 }
 

@@ -10,9 +10,9 @@ import android.net.Uri
 import android.widget.RemoteViews
 
 /**
- * Home-screen quick-add widget. It cannot record audio or take photos itself, and it never listens in the
- * background. Each button opens the app straight on the quick-capture screen (a user tap, which Android allows
- * from a widget). The app writes the latest expense and a status into SharedPreferences and asks for a refresh.
+ * Home-screen quick-add widget. It never listens in the background. The mic opens a transparent listening
+ * screen (QuickVoiceActivity) that saves without showing the app; the camera opens the app on the
+ * quick-capture screen (a user tap, which Android allows from a widget). The app writes the latest expense and a status into SharedPreferences and asks for a refresh.
  */
 class QuickAddWidgetProvider : AppWidgetProvider() {
   override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
@@ -24,6 +24,12 @@ class QuickAddWidgetProvider : AppWidgetProvider() {
     const val KEY_LATEST = "latest"
     const val KEY_STATUS = "status"
     const val KEY_STATUS_AT = "status_at"
+    // Session the app hands over so the mic can save without opening the app. Access token only, never the refresh token.
+    const val KEY_TOKEN = "access_token"
+    const val KEY_EXPIRES = "expires_at" // epoch seconds
+    const val KEY_URL = "supabase_url"
+    const val KEY_APIKEY = "supabase_key"
+    const val KEY_ROOM = "room_id"
 
     private const val PROCESSING_MAX_MS = 60_000L
     private const val RESULT_MAX_MS = 10 * 60_000L
@@ -66,7 +72,8 @@ class QuickAddWidgetProvider : AppWidgetProvider() {
         R.id.widget_status,
         statusText(context, prefs.getString(KEY_STATUS, null), prefs.getLong(KEY_STATUS_AT, 0L)),
       )
-      views.setOnClickPendingIntent(R.id.widget_mic, link(context, "roomsplit://quick-capture?mode=voice&autostart=1", 1))
+      val mic = Intent(context, QuickVoiceActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      views.setOnClickPendingIntent(R.id.widget_mic, PendingIntent.getActivity(context, 1, mic, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
       views.setOnClickPendingIntent(R.id.widget_camera, link(context, "roomsplit://quick-capture?mode=receipt&autostart=camera", 2))
       return views
     }

@@ -24,6 +24,19 @@ class RoomSplitWidgetModule : Module() {
       }
     }
 
+    // Keeps the widget mic able to save without the app. Called on every session change, so the token stays fresh.
+    Function("setSession") { url: String, key: String, token: String, expiresAt: Double ->
+      appContext.reactContext?.getSharedPreferences(QuickAddWidgetProvider.PREFS, Context.MODE_PRIVATE)?.edit()
+        ?.putString(QuickAddWidgetProvider.KEY_URL, url)?.putString(QuickAddWidgetProvider.KEY_APIKEY, key)
+        ?.putString(QuickAddWidgetProvider.KEY_TOKEN, token)?.putLong(QuickAddWidgetProvider.KEY_EXPIRES, expiresAt.toLong())?.apply()
+    }
+
+    Function("setRoom") { roomId: String? ->
+      val edit = appContext.reactContext?.getSharedPreferences(QuickAddWidgetProvider.PREFS, Context.MODE_PRIVATE)?.edit()
+      if (roomId.isNullOrEmpty()) edit?.remove(QuickAddWidgetProvider.KEY_ROOM) else edit?.putString(QuickAddWidgetProvider.KEY_ROOM, roomId)
+      edit?.apply()
+    }
+
     // Sign-out: remove everything personal from the widget.
     Function("clear") {
       val context = appContext.reactContext
